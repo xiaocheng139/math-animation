@@ -53,3 +53,46 @@ export function wireHeader(root) {
     e.currentTarget.setAttribute("aria-label", muted ? "Turn sound on" : "Turn sound off");
   });
 }
+
+const CONFETTI_COLORS = ["#7c5ce0", "#10a37f", "#f0653a", "#e85d8a", "#f5a623", "#3fb950"];
+
+export function confettiBurst(zone) {
+  zone.classList.add("confetti-zone");
+  for (let i = 0; i < 24; i++) {
+    const bit = document.createElement("span");
+    bit.className = "confetti";
+    bit.style.left = `${Math.random() * 100}%`;
+    bit.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+    bit.style.animationDelay = `${Math.random() * 0.25}s`;
+    zone.appendChild(bit);
+    setTimeout(() => bit.remove(), 1600);
+  }
+}
+
+let audioCtx = null;
+const CHIMES = {
+  correct: [523.25, 659.25, 783.99],
+  round: [392, 523.25, 659.25],
+  star: [523.25, 659.25, 783.99, 1046.5],
+  oops: [233.08, 220],
+};
+
+export function chime(kind) {
+  if (store.getSetting("muted")) return;
+  try {
+    audioCtx ??= new (window.AudioContext || window.webkitAudioContext)();
+    const freqs = CHIMES[kind] ?? CHIMES.correct;
+    freqs.forEach((f, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const t = audioCtx.currentTime + i * 0.09;
+      osc.type = "sine";
+      osc.frequency.value = f;
+      gain.gain.setValueAtTime(0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.3);
+    });
+  } catch { /* audio unavailable — stay silent */ }
+}
