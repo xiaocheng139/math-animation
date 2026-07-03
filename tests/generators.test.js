@@ -1,5 +1,6 @@
 import { test, assert, assertEqual } from "./run.js";
 import * as timesTables from "../js/activities/multiplication/times-tables.js";
+import * as areaModel from "../js/activities/multiplication/area-model.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -37,4 +38,11 @@ checkGenerator("times-tables", timesTables.generateQuestion, (q) => {
   const m = q.prompt.match(/(\d+)\s*×\s*(\d+)/);
   assert(Number(m[1]) >= 2 && Number(m[1]) <= 9, "a in 2..9");
   assert(Number(m[2]) >= 2 && Number(m[2]) <= 9, "b in 2..9");
+});
+
+checkGenerator("area-model", areaModel.generateQuestion, (q) => {
+  const m = q.prompt.match(/(\d+)\s*×\s*(\d+)/);
+  const correct = Number(q.choices.find((c) => c.correct).label);
+  assertEqual(correct, Number(m[1]) * Number(m[2]));
+  assert(Number(m[1]) >= 12 && Number(m[1]) <= 18, "a in 12..18");
 });
