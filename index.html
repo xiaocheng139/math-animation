@@ -3,117 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Multiplication Grid Animator</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <title>Math Quest — play with numbers!</title>
+    <link rel="stylesheet" href="./css/theme.css" />
+    <link rel="stylesheet" href="./css/components.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <section class="workspace" aria-label="Multiplication grid workspace">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">Area model</p>
-            <h1>Multiplication Grid Animator</h1>
-          </div>
-          <div class="result-card" aria-live="polite">
-            <span id="expressionLabel">15 x 15</span>
-            <strong id="resultValue">225</strong>
-          </div>
-        </header>
-
-        <section class="controls" aria-label="Grid controls">
-          <div class="control-group">
-            <span class="group-label">Original grid</span>
-            <label>
-              Rows
-              <input id="baseRows" type="number" min="1" max="30" value="15" />
-            </label>
-            <label>
-              Columns
-              <input id="baseCols" type="number" min="1" max="30" value="15" />
-            </label>
-          </div>
-
-          <div class="control-group">
-            <span class="group-label">Target grid</span>
-            <label>
-              Rows
-              <input id="targetRows" type="number" min="1" max="30" value="14" />
-            </label>
-            <label>
-              Columns
-              <input id="targetCols" type="number" min="1" max="30" value="16" />
-            </label>
-          </div>
-
-          <div class="preset-group" aria-label="Preset targets">
-            <button class="preset active" data-rows="14" data-cols="16" type="button">14 x 16</button>
-            <button class="preset" data-rows="16" data-cols="16" type="button">16 x 16</button>
-            <button class="preset" data-rows="13" data-cols="17" type="button">13 x 17</button>
-          </div>
-
-          <div class="mode-group" aria-label="Display mode">
-            <button class="mode-button active" data-mode="grid" type="button">Grid</button>
-            <button class="mode-button" data-mode="rect" type="button">Rectangle</button>
-          </div>
-
-          <div class="step-controls" aria-label="Animation step controls">
-            <button id="prevButton" class="step-button" type="button" aria-label="Previous step">
-              <span aria-hidden="true">&larr;</span>
-              Prev
-            </button>
-            <button id="nextButton" class="step-button primary-button" type="button" aria-label="Next step">
-              Next
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-        </section>
-
-        <section class="stage-wrap">
-          <div class="rect-toolbar is-hidden" id="rectToolbar" aria-label="Rectangle interaction controls">
-            <span id="selectedPartLabel">Selected: overlap</span>
-            <button id="rotateLeftButton" type="button">Rotate left</button>
-            <button id="rotateRightButton" type="button">Rotate right</button>
-            <button id="resetPartsButton" type="button">Reset pieces</button>
-          </div>
-          <div class="measurement-grid">
-            <div class="axis-label axis-top"><span id="colAxis">15 columns wide</span></div>
-            <div class="axis-label axis-left"><span id="rowAxis">15 rows tall</span></div>
-            <div class="grid-stage" id="gridStage" aria-label="Animated multiplication grid"></div>
-            <div class="rect-stage is-hidden" id="rectStage" aria-label="Animated multiplication rectangle"></div>
-          </div>
-        </section>
-      </section>
-
-      <aside class="math-panel" aria-label="Calculation breakdown">
-        <details class="panel-section collapsible-section">
-          <summary>
-            <span class="panel-label">Original</span>
-            <span aria-hidden="true">+</span>
-          </summary>
-          <div class="equation-line">
-            <span id="baseExpression">15 x 15</span>
-            <strong id="baseValue">225</strong>
-          </div>
-        </details>
-
-        <details class="panel-section collapsible-section">
-          <summary>
-            <span class="panel-label">Change</span>
-            <span aria-hidden="true">+</span>
-          </summary>
-          <div id="changeList" class="change-list"></div>
-        </details>
-
-        <div class="panel-section total-section">
-          <p class="panel-label">Target</p>
-          <div class="equation-line total-line">
-            <span id="targetExpression">14 x 16</span>
-            <strong id="targetValue">224</strong>
-          </div>
-        </div>
-      </aside>
-    </main>
-
-    <script src="./app.js"></script>
+    <div id="app"></div>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

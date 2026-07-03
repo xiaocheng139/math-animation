@@ -1,0 +1,42 @@
+:root {
+  --font: "Comic Sans MS", "Chalkboard SE", "Comic Neue", ui-rounded, system-ui, sans-serif;
+  --page: #fff8ef;
+  --card: #ffffff;
+  --ink: #3b3355;
+  --ink-soft: #7a7391;
+  --line: #f0e7d8;
+  --radius: 20px;
+  --purple: #7c5ce0; --purple-soft: #efeafd; --purple-deep: #4a3799;
+  --teal: #10a37f; --teal-soft: #e0f5ee; --teal-deep: #06614a;
+  --coral: #f0653a; --coral-soft: #fdece5; --coral-deep: #a53c1b;
+  --pink: #e85d8a; --pink-soft: #fce9f0; --pink-deep: #a03156;
+  --amber: #f5a623; --amber-soft: #fdf3df; --amber-deep: #96600a;
+  --gray: #b4b2a9; --gray-soft: #f4f2ec; --gray-deep: #6b6a63;
+  --green: #3fb950; --green-soft: #e6f6e9;
+  --red: #e5534b; --red-soft: #fdebea;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+button {
+  font-family: var(--font); font-size: 1rem; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 14px; background: var(--card);
+  padding: 0.5rem 1.1rem; cursor: pointer; transition: transform 0.08s ease;
+}
+button:hover { transform: scale(1.04); }
+button:active { transform: scale(0.97); }
+a { color: inherit; text-decoration: none; }
+input[type="number"], input[type="text"] {
+  font-family: var(--font); font-size: 1.1rem; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 12px; padding: 0.45rem 0.7rem; width: 6.5rem;
+}
+.t-purple { --topic: var(--purple); --topic-soft: var(--purple-soft); --topic-deep: var(--purple-deep); }
+.t-teal { --topic: var(--teal); --topic-soft: var(--teal-soft); --topic-deep: var(--teal-deep); }
+.t-coral { --topic: var(--coral); --topic-soft: var(--coral-soft); --topic-deep: var(--coral-deep); }
+.t-pink { --topic: var(--pink); --topic-soft: var(--pink-soft); --topic-deep: var(--pink-deep); }
+.t-amber { --topic: var(--amber); --topic-soft: var(--amber-soft); --topic-deep: var(--amber-deep); }
+.t-gray { --topic: var(--gray); --topic-soft: var(--gray-soft); --topic-deep: var(--gray-deep); }
