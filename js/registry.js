@@ -1,0 +1,60 @@
+export const registry = [
+  {
+    id: "multiplication", name: "Multiplication", emoji: "✖️", color: "purple",
+    status: "ready", tagline: "Build rectangles, count groups, multiply anything!",
+    activities: [
+      { id: "area-model", name: "Area model", emoji: "🟪",
+        blurb: "Build rectangles and watch numbers grow",
+        load: () => import("./activities/multiplication/area-model.js") },
+      { id: "times-tables", name: "Times tables playground", emoji: "🎯",
+        blurb: "Groups, hops, and sticker packs",
+        load: () => import("./activities/multiplication/times-tables.js") },
+      { id: "big-numbers", name: "Big numbers by splitting", emoji: "🧩",
+        blurb: "Split big ones into easy pieces",
+        load: () => import("./activities/multiplication/big-numbers.js") },
+    ],
+  },
+  {
+    id: "division", name: "Division", emoji: "➗", color: "teal",
+    status: "soon", tagline: "Share fairly, group things, find leftovers",
+    activities: [
+      { id: "fair-sharing", name: "Fair sharing", emoji: "🍪", blurb: "Everyone gets the same" },
+      { id: "remainders", name: "Grouping and remainders", emoji: "🥚", blurb: "Pack the cartons, spot the leftovers" },
+      { id: "fact-families", name: "Fact families", emoji: "🔺", blurb: "× and ÷ are best friends" },
+    ],
+  },
+  {
+    id: "factors-multiples", name: "Factors and multiples", emoji: "🧱", color: "pink",
+    status: "soon", tagline: "Rectangles, patterns, and number hops",
+    activities: [
+      { id: "factor-rectangles", name: "Factor rectangles", emoji: "🧁", blurb: "Every way to arrange the tiles" },
+      { id: "multiples-hopscotch", name: "Multiples hopscotch", emoji: "🐇", blurb: "Hop the number chart in jumps" },
+    ],
+  },
+  {
+    id: "fractions", name: "Fractions", emoji: "🍕", color: "coral",
+    status: "soon", tagline: "Fair shares and pizza math",
+    activities: [
+      { id: "what-is-a-fraction", name: "What is a fraction?", emoji: "🍕", blurb: "Cut it up and name the pieces" },
+      { id: "equivalent", name: "Equivalent fractions", emoji: "🥪", blurb: "Different cuts, same amount" },
+      { id: "comparing", name: "Comparing fractions", emoji: "⚖️", blurb: "Which is bigger?" },
+    ],
+  },
+  {
+    id: "decimals", name: "Decimals and place value", emoji: "🪙", color: "amber",
+    status: "soon", tagline: "Blocks, number lines, and money",
+    activities: [
+      { id: "place-value", name: "Place-value builder", emoji: "🔢", blurb: "Hundreds, tens, and ones" },
+      { id: "number-line-zoom", name: "Zoom the number line", emoji: "🔍", blurb: "Find the numbers between numbers" },
+      { id: "money", name: "Money math", emoji: "💰", blurb: "Coins, bills, and decimal points" },
+    ],
+  },
+  { id: "geometry", name: "Geometry", emoji: "📐", color: "gray", status: "soon", tagline: "", activities: [] },
+  { id: "measurement", name: "Measurement", emoji: "📏", color: "gray", status: "soon", tagline: "", activities: [] },
+  { id: "data-graphs", name: "Data and graphs", emoji: "📊", color: "gray", status: "soon", tagline: "", activities: [] },
+  { id: "algebra-thinking", name: "Algebra thinking", emoji: "🤔", color: "gray", status: "soon", tagline: "", activities: [] },
+];
+
+export const getTopic = (id) => registry.find((t) => t.id === id);
+export const getActivity = (topicId, activityId) =>
+  getTopic(topicId)?.activities.find((a) => a.id === activityId);
