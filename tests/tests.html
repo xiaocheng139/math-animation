@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Math Quest tests</title>
+    <style>
+      body { font-family: ui-monospace, Menlo, monospace; padding: 2rem; }
+      .pass { color: #1a7f37; }
+      .fail { color: #cf222e; }
+      #summary { font-weight: bold; font-size: 1.2rem; margin-bottom: 1rem; }
+      ul { list-style: none; padding: 0; }
+      li { margin: 2px 0; }
+    </style>
+  </head>
+  <body>
+    <p id="summary">Running…</p>
+    <ul id="results"></ul>
+    <script type="module">
+      import { test, assertEqual, render } from "./run.js";
+      test("harness smoke test", () => assertEqual(1 + 1, 2));
+      render();
+    </script>
+  </body>
+</html>
