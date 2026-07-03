@@ -111,6 +111,7 @@ export function renderDashboard(app) {
     app.querySelector("#dashFile").click());
   app.querySelector("#dashFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
+    e.target.value = ""; // allow re-selecting the same file after a failed import
     if (!file) return;
     try {
       store.importJSON(await file.text());
