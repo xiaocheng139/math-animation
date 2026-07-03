@@ -1,0 +1,40 @@
+import { test, assert, assertEqual } from "./run.js";
+import * as timesTables from "../js/activities/multiplication/times-tables.js";
+
+export function checkGenerator(name, generateQuestion, checkAnswer) {
+  test(`${name}: 100 questions have valid shape and correct answers`, () => {
+    let prev = null;
+    for (let i = 0; i < 100; i++) {
+      const q = generateQuestion(prev);
+      assert(q.prompt.length > 0, "prompt required");
+      assert(q.hint.length > 0, "hint required");
+      if (q.type === "choice") {
+        assert(q.choices.length >= 3, "at least 3 choices");
+        assertEqual(q.choices.filter((c) => c.correct).length, 1, "exactly one correct");
+        const labels = q.choices.map((c) => c.label);
+        assertEqual(new Set(labels).size, labels.length, "choices must be unique");
+      } else {
+        assertEqual(q.type, "numeric");
+        assert(Number.isFinite(q.answer), "numeric answer required");
+      }
+      checkAnswer(q);
+      if (prev) assert(q.prompt !== prev.prompt, "no immediate repeats");
+      prev = q;
+    }
+  });
+}
+
+function productFromPrompt(q) {
+  const m = q.prompt.match(/(\d+)\s*×\s*(\d+)/);
+  assert(m, `prompt should contain a × b: ${q.prompt}`);
+  return Number(m[1]) * Number(m[2]);
+}
+
+checkGenerator("times-tables", timesTables.generateQuestion, (q) => {
+  const product = productFromPrompt(q);
+  const correct = Number(q.choices.find((c) => c.correct).label);
+  assertEqual(correct, product);
+  const m = q.prompt.match(/(\d+)\s*×\s*(\d+)/);
+  assert(Number(m[1]) >= 2 && Number(m[1]) <= 9, "a in 2..9");
+  assert(Number(m[2]) >= 2 && Number(m[2]) <= 9, "b in 2..9");
+});
