@@ -19,6 +19,7 @@
       import { test, assertEqual, render } from "./run.js";
       test("harness smoke test", () => assertEqual(1 + 1, 2));
       await import("./store.test.js");
+      await import("./quiz.test.js");
       render();
     </script>
   </body>
