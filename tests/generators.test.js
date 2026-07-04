@@ -7,6 +7,7 @@ import * as remainders from "../js/activities/division/remainders.js";
 import * as factFamilies from "../js/activities/division/fact-families.js";
 import * as factorRectangles from "../js/activities/factors-multiples/factor-rectangles.js";
 import * as multiplesHopscotch from "../js/activities/factors-multiples/multiples-hopscotch.js";
+import * as whatIsAFraction from "../js/activities/fractions/what-is-a-fraction.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -114,4 +115,16 @@ checkGenerator("multiples-hopscotch", multiplesHopscotch.generateQuestion, (q) =
     if (c.correct) assertEqual(Number(c.label) % n, 0, `${c.label} should be a multiple of ${n}`);
     else assert(Number(c.label) % n !== 0, `${c.label} should NOT be a multiple of ${n}`);
   }
+});
+
+checkGenerator("what-is-a-fraction", whatIsAFraction.generateQuestion, (q) => {
+  assertEqual(q.type, "choice");
+  const m = q.prompt.match(/has (\d+) equal pieces\. (\d+) of them are shaded/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const pieces = Number(m[1]);
+  const shaded = Number(m[2]);
+  assert(pieces >= 2 && pieces <= 12, "pieces in 2..12");
+  assert(shaded >= 1 && shaded < pieces, "shaded in 1..pieces-1");
+  assertEqual(q.choices.find((c) => c.correct).label, `${shaded}/${pieces}`);
+  assert(typeof q.renderVisual === "function", "has a visual");
 });

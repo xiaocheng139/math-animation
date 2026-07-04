@@ -38,9 +38,10 @@ export const registry = [
   },
   {
     id: "fractions", name: "Fractions", emoji: "🍕", color: "coral",
-    status: "soon", tagline: "Fair shares and pizza math",
+    status: "ready", tagline: "Fair shares and pizza math",
     activities: [
-      { id: "what-is-a-fraction", name: "What is a fraction?", emoji: "🍕", blurb: "Cut it up and name the pieces" },
+      { id: "what-is-a-fraction", name: "What is a fraction?", emoji: "🍕", blurb: "Cut it up and name the pieces",
+        load: () => import("./activities/fractions/what-is-a-fraction.js") },
       { id: "equivalent", name: "Equivalent fractions", emoji: "🥪", blurb: "Different cuts, same amount" },
       { id: "comparing", name: "Comparing fractions", emoji: "⚖️", blurb: "Which is bigger?" },
     ],
