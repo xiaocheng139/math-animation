@@ -22,7 +22,8 @@ export const registry = [
         load: () => import("./activities/division/fair-sharing.js") },
       { id: "remainders", name: "Grouping and remainders", emoji: "🥚", blurb: "Pack the cartons, spot the leftovers",
         load: () => import("./activities/division/remainders.js") },
-      { id: "fact-families", name: "Fact families", emoji: "🔺", blurb: "× and ÷ are best friends" },
+      { id: "fact-families", name: "Fact families", emoji: "🔺", blurb: "× and ÷ are best friends",
+        load: () => import("./activities/division/fact-families.js") },
     ],
   },
   {
