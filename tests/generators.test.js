@@ -5,6 +5,7 @@ import * as bigNumbers from "../js/activities/multiplication/big-numbers.js";
 import * as fairSharing from "../js/activities/division/fair-sharing.js";
 import * as remainders from "../js/activities/division/remainders.js";
 import * as factFamilies from "../js/activities/division/fact-families.js";
+import * as factorRectangles from "../js/activities/factors-multiples/factor-rectangles.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -90,4 +91,15 @@ checkGenerator("fact-families", factFamilies.generateQuestion, (q) => {
   assertEqual(dividend, c, "divides the product");
   assert(divisor === a || divisor === b, "divisor from the family");
   assertEqual(q.answer, c / divisor);
+});
+
+checkGenerator("factor-rectangles", factorRectangles.generateQuestion, (q) => {
+  assertEqual(q.type, "choice");
+  const m = q.prompt.match(/factor of (\d+)\?/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const n = Number(m[1]);
+  for (const c of q.choices) {
+    if (c.correct) assertEqual(n % Number(c.label), 0, `${c.label} should divide ${n}`);
+    else assert(n % Number(c.label) !== 0, `${c.label} should NOT divide ${n}`);
+  }
 });

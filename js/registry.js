@@ -28,9 +28,10 @@ export const registry = [
   },
   {
     id: "factors-multiples", name: "Factors and multiples", emoji: "🧱", color: "pink",
-    status: "soon", tagline: "Rectangles, patterns, and number hops",
+    status: "ready", tagline: "Rectangles, patterns, and number hops",
     activities: [
-      { id: "factor-rectangles", name: "Factor rectangles", emoji: "🧁", blurb: "Every way to arrange the tiles" },
+      { id: "factor-rectangles", name: "Factor rectangles", emoji: "🧁", blurb: "Every way to arrange the tiles",
+        load: () => import("./activities/factors-multiples/factor-rectangles.js") },
       { id: "multiples-hopscotch", name: "Multiples hopscotch", emoji: "🐇", blurb: "Hop the number chart in jumps" },
     ],
   },
