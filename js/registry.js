@@ -20,7 +20,8 @@ export const registry = [
     activities: [
       { id: "fair-sharing", name: "Fair sharing", emoji: "🍪", blurb: "Everyone gets the same",
         load: () => import("./activities/division/fair-sharing.js") },
-      { id: "remainders", name: "Grouping and remainders", emoji: "🥚", blurb: "Pack the cartons, spot the leftovers" },
+      { id: "remainders", name: "Grouping and remainders", emoji: "🥚", blurb: "Pack the cartons, spot the leftovers",
+        load: () => import("./activities/division/remainders.js") },
       { id: "fact-families", name: "Fact families", emoji: "🔺", blurb: "× and ÷ are best friends" },
     ],
   },

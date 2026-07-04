@@ -3,6 +3,7 @@ import * as timesTables from "../js/activities/multiplication/times-tables.js";
 import * as areaModel from "../js/activities/multiplication/area-model.js";
 import * as bigNumbers from "../js/activities/multiplication/big-numbers.js";
 import * as fairSharing from "../js/activities/division/fair-sharing.js";
+import * as remainders from "../js/activities/division/remainders.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -66,4 +67,15 @@ checkGenerator("fair-sharing", fairSharing.generateQuestion, (q) => {
   assertEqual(q.answer, total / friends);
   assert(friends >= 2 && friends <= 9, "friends in 2..9");
   assert(q.answer >= 2 && q.answer <= 9, "quotient in 2..9");
+});
+
+checkGenerator("remainders", remainders.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const m = q.prompt.match(/You have (\d+) eggs\. Each carton holds (\d+)/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const total = Number(m[1]);
+  const size = Number(m[2]);
+  assertEqual(q.answer, total % size, "answer is the remainder");
+  assert(q.answer >= 1 && q.answer < size, "remainder in 1..size-1");
+  assert(size >= 3 && size <= 9, "carton size in 3..9");
 });
