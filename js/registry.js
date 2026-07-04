@@ -32,7 +32,8 @@ export const registry = [
     activities: [
       { id: "factor-rectangles", name: "Factor rectangles", emoji: "🧁", blurb: "Every way to arrange the tiles",
         load: () => import("./activities/factors-multiples/factor-rectangles.js") },
-      { id: "multiples-hopscotch", name: "Multiples hopscotch", emoji: "🐇", blurb: "Hop the number chart in jumps" },
+      { id: "multiples-hopscotch", name: "Multiples hopscotch", emoji: "🐇", blurb: "Hop the number chart in jumps",
+        load: () => import("./activities/factors-multiples/multiples-hopscotch.js") },
     ],
   },
   {
