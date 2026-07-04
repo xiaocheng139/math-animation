@@ -2,6 +2,7 @@ import { test, assert, assertEqual } from "./run.js";
 import * as timesTables from "../js/activities/multiplication/times-tables.js";
 import * as areaModel from "../js/activities/multiplication/area-model.js";
 import * as bigNumbers from "../js/activities/multiplication/big-numbers.js";
+import * as fairSharing from "../js/activities/division/fair-sharing.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -53,4 +54,16 @@ checkGenerator("big-numbers", bigNumbers.generateQuestion, (q) => {
   const m = q.prompt.match(/(\d+)\s*×\s*(\d+)/);
   assertEqual(q.answer, Number(m[1]) * Number(m[2]));
   assert(Number(m[1]) >= 11 && Number(m[1]) <= 19, "a in 11..19");
+});
+
+checkGenerator("fair-sharing", fairSharing.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const m = q.prompt.match(/Share (\d+) cookies among (\d+) friends/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const total = Number(m[1]);
+  const friends = Number(m[2]);
+  assertEqual(total % friends, 0, "must divide evenly");
+  assertEqual(q.answer, total / friends);
+  assert(friends >= 2 && friends <= 9, "friends in 2..9");
+  assert(q.answer >= 2 && q.answer <= 9, "quotient in 2..9");
 });

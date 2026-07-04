@@ -16,9 +16,10 @@ export const registry = [
   },
   {
     id: "division", name: "Division", emoji: "➗", color: "teal",
-    status: "soon", tagline: "Share fairly, group things, find leftovers",
+    status: "ready", tagline: "Share fairly, group things, find leftovers",
     activities: [
-      { id: "fair-sharing", name: "Fair sharing", emoji: "🍪", blurb: "Everyone gets the same" },
+      { id: "fair-sharing", name: "Fair sharing", emoji: "🍪", blurb: "Everyone gets the same",
+        load: () => import("./activities/division/fair-sharing.js") },
       { id: "remainders", name: "Grouping and remainders", emoji: "🥚", blurb: "Pack the cartons, spot the leftovers" },
       { id: "fact-families", name: "Fact families", emoji: "🔺", blurb: "× and ÷ are best friends" },
     ],
