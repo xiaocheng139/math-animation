@@ -9,6 +9,7 @@ import * as factorRectangles from "../js/activities/factors-multiples/factor-rec
 import * as multiplesHopscotch from "../js/activities/factors-multiples/multiples-hopscotch.js";
 import * as whatIsAFraction from "../js/activities/fractions/what-is-a-fraction.js";
 import * as equivalent from "../js/activities/fractions/equivalent.js";
+import * as comparing from "../js/activities/fractions/comparing.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -139,4 +140,18 @@ checkGenerator("equivalent", equivalent.generateQuestion, (q) => {
   assertEqual(q.answer, n * (target / d));
   assert(n >= 1 && n < d, "proper fraction");
   assert(d >= 2 && d <= 6, "denominator in 2..6");
+});
+
+checkGenerator("comparing", comparing.generateQuestion, (q) => {
+  assertEqual(q.type, "choice");
+  assert(/Which fraction is the biggest\?/.test(q.prompt), `prompt shape: ${q.prompt}`);
+  const value = (label) => {
+    const [num, den] = label.split("/").map(Number);
+    return num / den;
+  };
+  const correct = q.choices.find((c) => c.correct);
+  for (const c of q.choices) {
+    if (!c.correct) assert(value(c.label) < value(correct.label),
+      `${correct.label} must beat ${c.label}`);
+  }
 });
