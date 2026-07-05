@@ -13,6 +13,7 @@ import * as comparing from "../js/activities/fractions/comparing.js";
 import * as placeValue from "../js/activities/decimals/place-value.js";
 import * as numberLineZoom from "../js/activities/decimals/number-line-zoom.js";
 import * as money from "../js/activities/decimals/money.js";
+import * as shapes from "../js/activities/geometry/shapes.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -192,4 +193,24 @@ checkGenerator("money", money.generateQuestion, (q) => {
   assertEqual(q.answer, (100 * d + 10 * t + p) / 100);
   assert(q.answer > 0, "never zero money");
   assert(d <= 5 && t <= 9 && p <= 9, "bounds");
+});
+
+checkGenerator("shapes", shapes.generateQuestion, (q) => {
+  if (q.type === "numeric") {
+    const m = q.prompt.match(/How many (?:sides|corners) does a (\w+) have\?/);
+    assert(m, `prompt shape: ${q.prompt}`);
+    const entry = shapes.SHAPES.find((s) => s.name === m[1]);
+    assert(entry, `known shape: ${m[1]}`);
+    assertEqual(q.answer, entry.sides);
+  } else {
+    const m = q.prompt.match(/Which shape has (\d+) sides\?/);
+    assert(m, `prompt shape: ${q.prompt}`);
+    const n = Number(m[1]);
+    for (const c of q.choices) {
+      const entry = shapes.SHAPES.find((s) => s.name === c.label);
+      assert(entry, `known shape: ${c.label}`);
+      if (c.correct) assertEqual(entry.sides, n);
+      else assert(entry.sides !== n, `${c.label} must not have ${n} sides`);
+    }
+  }
 });

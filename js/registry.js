@@ -60,7 +60,14 @@ export const registry = [
         load: () => import("./activities/decimals/money.js") },
     ],
   },
-  { id: "geometry", name: "Geometry", emoji: "📐", color: "gray", status: "soon", tagline: "", activities: [] },
+  {
+    id: "geometry", name: "Geometry", emoji: "📐", color: "blue",
+    status: "ready", tagline: "Shapes, corners, and clever angles",
+    activities: [
+      { id: "shapes", name: "Shape safari", emoji: "🔷", blurb: "Spot the shape, count the sides",
+        load: () => import("./activities/geometry/shapes.js") },
+    ],
+  },
   { id: "measurement", name: "Measurement", emoji: "📏", color: "gray", status: "soon", tagline: "", activities: [] },
   { id: "data-graphs", name: "Data and graphs", emoji: "📊", color: "gray", status: "soon", tagline: "", activities: [] },
   { id: "algebra-thinking", name: "Algebra thinking", emoji: "🤔", color: "gray", status: "soon", tagline: "", activities: [] },

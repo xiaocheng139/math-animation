@@ -14,6 +14,10 @@
   --gray: #b4b2a9; --gray-soft: #f4f2ec; --gray-deep: #6b6a63;
   --green: #3fb950; --green-soft: #e6f6e9;
   --red: #e5534b; --red-soft: #fdebea;
+  --blue: #378add; --blue-soft: #e6f1fb; --blue-deep: #0c447c;
+  --grass: #35a06a; --grass-soft: #e3f4ea; --grass-deep: #14603a;
+  --cyan: #12a5c9; --cyan-soft: #e2f6fb; --cyan-deep: #075a70;
+  --indigo: #4f63d2; --indigo-soft: #eaedfb; --indigo-deep: #26337f;
 }
 * { box-sizing: border-box; }
 body {
@@ -40,3 +44,7 @@ input[type="number"], input[type="text"] {
 .t-pink { --topic: var(--pink); --topic-soft: var(--pink-soft); --topic-deep: var(--pink-deep); }
 .t-amber { --topic: var(--amber); --topic-soft: var(--amber-soft); --topic-deep: var(--amber-deep); }
 .t-gray { --topic: var(--gray); --topic-soft: var(--gray-soft); --topic-deep: var(--gray-deep); }
+.t-blue { --topic: var(--blue); --topic-soft: var(--blue-soft); --topic-deep: var(--blue-deep); }
+.t-grass { --topic: var(--grass); --topic-soft: var(--grass-soft); --topic-deep: var(--grass-deep); }
+.t-cyan { --topic: var(--cyan); --topic-soft: var(--cyan-soft); --topic-deep: var(--cyan-deep); }
+.t-indigo { --topic: var(--indigo); --topic-soft: var(--indigo-soft); --topic-deep: var(--indigo-deep); }
