@@ -21,6 +21,14 @@ test("registry: multiplication is ready with 3 loadable activities", () => {
   assertEqual(t.activities.length, 3);
   assertEqual(t.activities.every((a) => typeof a.load === "function"), true);
 });
+test("registry: every ready topic's activities are all loadable", () => {
+  for (const topic of registry) {
+    if (topic.status !== "ready") continue;
+    for (const act of topic.activities) {
+      assertEqual(typeof act.load, "function", `${topic.id}/${act.id} needs a load function`);
+    }
+  }
+});
 test("registry: wave-two topics are coming soon", () => {
   for (const id of ["geometry", "measurement", "data-graphs", "algebra-thinking"]) {
     assertEqual(getTopic(id).status, "soon", id);
