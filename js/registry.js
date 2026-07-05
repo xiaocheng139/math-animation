@@ -68,6 +68,8 @@ export const registry = [
         load: () => import("./activities/geometry/shapes.js") },
       { id: "angles", name: "Angle explorer", emoji: "📐", blurb: "Sharp, square, or wide?",
         load: () => import("./activities/geometry/angles.js") },
+      { id: "perimeter-area", name: "Perimeter and area", emoji: "🏡", blurb: "Fence it or fill it",
+        load: () => import("./activities/geometry/perimeter-area.js") },
     ],
   },
   { id: "measurement", name: "Measurement", emoji: "📏", color: "gray", status: "soon", tagline: "", activities: [] },

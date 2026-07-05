@@ -15,6 +15,7 @@ import * as numberLineZoom from "../js/activities/decimals/number-line-zoom.js";
 import * as money from "../js/activities/decimals/money.js";
 import * as shapes from "../js/activities/geometry/shapes.js";
 import * as angles from "../js/activities/geometry/angles.js";
+import * as perimeterArea from "../js/activities/geometry/perimeter-area.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -226,4 +227,14 @@ checkGenerator("angles", angles.generateQuestion, (q) => {
   for (const c of q.choices) {
     assertEqual(c.correct, c.label === kind, `choice ${c.label} vs ${kind}`);
   }
+});
+
+checkGenerator("perimeter-area", perimeterArea.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const m = q.prompt.match(/A rectangle is (\d+) squares wide and (\d+) squares tall\. What is its (perimeter|area)\?/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const w = Number(m[1]);
+  const h = Number(m[2]);
+  assert(w >= 2 && w <= 9 && h >= 2 && h <= 9, "w,h in 2..9");
+  assertEqual(q.answer, m[3] === "perimeter" ? 2 * (w + h) : w * h);
 });
