@@ -10,6 +10,7 @@ import * as multiplesHopscotch from "../js/activities/factors-multiples/multiple
 import * as whatIsAFraction from "../js/activities/fractions/what-is-a-fraction.js";
 import * as equivalent from "../js/activities/fractions/equivalent.js";
 import * as comparing from "../js/activities/fractions/comparing.js";
+import * as placeValue from "../js/activities/decimals/place-value.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -154,4 +155,14 @@ checkGenerator("comparing", comparing.generateQuestion, (q) => {
     if (!c.correct) assert(value(c.label) < value(correct.label),
       `${correct.label} must beat ${c.label}`);
   }
+});
+
+checkGenerator("place-value", placeValue.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const m = q.prompt.match(/(\d+) hundreds \+ (\d+) tens \+ (\d+) ones/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const [h, t, o] = m.slice(1).map(Number);
+  assertEqual(q.answer, 100 * h + 10 * t + o);
+  assert(h >= 1 && h <= 9, "hundreds in 1..9");
+  assert(t <= 9 && o <= 9, "tens/ones in 0..9");
 });

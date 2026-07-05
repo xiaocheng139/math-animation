@@ -50,9 +50,10 @@ export const registry = [
   },
   {
     id: "decimals", name: "Decimals and place value", emoji: "🪙", color: "amber",
-    status: "soon", tagline: "Blocks, number lines, and money",
+    status: "ready", tagline: "Blocks, number lines, and money",
     activities: [
-      { id: "place-value", name: "Place-value builder", emoji: "🔢", blurb: "Hundreds, tens, and ones" },
+      { id: "place-value", name: "Place-value builder", emoji: "🔢", blurb: "Hundreds, tens, and ones",
+        load: () => import("./activities/decimals/place-value.js") },
       { id: "number-line-zoom", name: "Zoom the number line", emoji: "🔍", blurb: "Find the numbers between numbers" },
       { id: "money", name: "Money math", emoji: "💰", blurb: "Coins, bills, and decimal points" },
     ],
