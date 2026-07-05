@@ -17,6 +17,7 @@ import * as shapes from "../js/activities/geometry/shapes.js";
 import * as angles from "../js/activities/geometry/angles.js";
 import * as perimeterArea from "../js/activities/geometry/perimeter-area.js";
 import * as ruler from "../js/activities/measurement/ruler.js";
+import * as units from "../js/activities/measurement/units.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -250,4 +251,24 @@ checkGenerator("ruler", ruler.generateQuestion, (q) => {
   assertEqual(q.answer, (end * 2 - start * 2) / 2, "length = end - start");
   assert(q.answer >= 1 && q.answer <= 10, "length in 1..10");
   assertEqual(Number.isInteger(q.answer * 2), true, "half-cm steps");
+});
+
+checkGenerator("units", units.generateQuestion, (q) => {
+  if (q.type === "numeric") {
+    const m = q.prompt.match(/How many (\w+) are in (\d+) (\w+)\?/);
+    assert(m, `prompt shape: ${q.prompt}`);
+    const factor = { m: 100, kg: 1000, L: 1000 }[m[3]];
+    assert(factor, `known big unit: ${m[3]}`);
+    assertEqual(q.answer, Number(m[2]) * factor);
+  } else {
+    const m = q.prompt.match(/Which unit is best for measuring (.+)\?/);
+    assert(m, `prompt shape: ${q.prompt}`);
+    const item = units.ITEMS.find((i) => i.phrase === m[1]);
+    assert(item, `known item: ${m[1]}`);
+    for (const c of q.choices) {
+      if (c.correct) assertEqual(c.label, item.unit);
+      else assert(units.DIMENSIONS[c.label] !== units.DIMENSIONS[item.unit],
+        `wrong choice ${c.label} must be a different dimension`);
+    }
+  }
 });

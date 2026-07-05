@@ -78,6 +78,8 @@ export const registry = [
     activities: [
       { id: "ruler", name: "Read the ruler", emoji: "📏", blurb: "How long is it really?",
         load: () => import("./activities/measurement/ruler.js") },
+      { id: "units", name: "Unit match-up", emoji: "🐘", blurb: "Pick the right unit",
+        load: () => import("./activities/measurement/units.js") },
     ],
   },
   { id: "data-graphs", name: "Data and graphs", emoji: "📊", color: "gray", status: "soon", tagline: "", activities: [] },
