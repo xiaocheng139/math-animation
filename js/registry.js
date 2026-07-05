@@ -66,6 +66,8 @@ export const registry = [
     activities: [
       { id: "shapes", name: "Shape safari", emoji: "🔷", blurb: "Spot the shape, count the sides",
         load: () => import("./activities/geometry/shapes.js") },
+      { id: "angles", name: "Angle explorer", emoji: "📐", blurb: "Sharp, square, or wide?",
+        load: () => import("./activities/geometry/angles.js") },
     ],
   },
   { id: "measurement", name: "Measurement", emoji: "📏", color: "gray", status: "soon", tagline: "", activities: [] },

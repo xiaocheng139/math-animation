@@ -14,6 +14,7 @@ import * as placeValue from "../js/activities/decimals/place-value.js";
 import * as numberLineZoom from "../js/activities/decimals/number-line-zoom.js";
 import * as money from "../js/activities/decimals/money.js";
 import * as shapes from "../js/activities/geometry/shapes.js";
+import * as angles from "../js/activities/geometry/angles.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -212,5 +213,17 @@ checkGenerator("shapes", shapes.generateQuestion, (q) => {
       if (c.correct) assertEqual(entry.sides, n);
       else assert(entry.sides !== n, `${c.label} must not have ${n} sides`);
     }
+  }
+});
+
+checkGenerator("angles", angles.generateQuestion, (q) => {
+  assertEqual(q.type, "choice");
+  const m = q.prompt.match(/An angle measures (\d+)°\. What kind of angle is it\?/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const deg = Number(m[1]);
+  assert(deg >= 15 && deg <= 180 && deg % 15 === 0, "deg in 15..180 step 15");
+  const kind = angles.classify(deg);
+  for (const c of q.choices) {
+    assertEqual(c.correct, c.label === kind, `choice ${c.label} vs ${kind}`);
   }
 });
