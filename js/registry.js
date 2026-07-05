@@ -42,7 +42,8 @@ export const registry = [
     activities: [
       { id: "what-is-a-fraction", name: "What is a fraction?", emoji: "🍕", blurb: "Cut it up and name the pieces",
         load: () => import("./activities/fractions/what-is-a-fraction.js") },
-      { id: "equivalent", name: "Equivalent fractions", emoji: "🥪", blurb: "Different cuts, same amount" },
+      { id: "equivalent", name: "Equivalent fractions", emoji: "🥪", blurb: "Different cuts, same amount",
+        load: () => import("./activities/fractions/equivalent.js") },
       { id: "comparing", name: "Comparing fractions", emoji: "⚖️", blurb: "Which is bigger?" },
     ],
   },

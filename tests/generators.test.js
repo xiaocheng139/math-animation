@@ -8,6 +8,7 @@ import * as factFamilies from "../js/activities/division/fact-families.js";
 import * as factorRectangles from "../js/activities/factors-multiples/factor-rectangles.js";
 import * as multiplesHopscotch from "../js/activities/factors-multiples/multiples-hopscotch.js";
 import * as whatIsAFraction from "../js/activities/fractions/what-is-a-fraction.js";
+import * as equivalent from "../js/activities/fractions/equivalent.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -127,4 +128,15 @@ checkGenerator("what-is-a-fraction", whatIsAFraction.generateQuestion, (q) => {
   assert(shaded >= 1 && shaded < pieces, "shaded in 1..pieces-1");
   assertEqual(q.choices.find((c) => c.correct).label, `${shaded}/${pieces}`);
   assert(typeof q.renderVisual === "function", "has a visual");
+});
+
+checkGenerator("equivalent", equivalent.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const m = q.prompt.match(/(\d+)\/(\d+) = \?\/(\d+)/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const [n, d, target] = m.slice(1).map(Number);
+  assertEqual(target % d, 0, "target denominator is a multiple");
+  assertEqual(q.answer, n * (target / d));
+  assert(n >= 1 && n < d, "proper fraction");
+  assert(d >= 2 && d <= 6, "denominator in 2..6");
 });
