@@ -72,7 +72,14 @@ export const registry = [
         load: () => import("./activities/geometry/perimeter-area.js") },
     ],
   },
-  { id: "measurement", name: "Measurement", emoji: "📏", color: "gray", status: "soon", tagline: "", activities: [] },
+  {
+    id: "measurement", name: "Measurement", emoji: "📏", color: "grass",
+    status: "ready", tagline: "How long, how heavy, how much?",
+    activities: [
+      { id: "ruler", name: "Read the ruler", emoji: "📏", blurb: "How long is it really?",
+        load: () => import("./activities/measurement/ruler.js") },
+    ],
+  },
   { id: "data-graphs", name: "Data and graphs", emoji: "📊", color: "gray", status: "soon", tagline: "", activities: [] },
   { id: "algebra-thinking", name: "Algebra thinking", emoji: "🤔", color: "gray", status: "soon", tagline: "", activities: [] },
 ];

@@ -16,6 +16,7 @@ import * as money from "../js/activities/decimals/money.js";
 import * as shapes from "../js/activities/geometry/shapes.js";
 import * as angles from "../js/activities/geometry/angles.js";
 import * as perimeterArea from "../js/activities/geometry/perimeter-area.js";
+import * as ruler from "../js/activities/measurement/ruler.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -237,4 +238,16 @@ checkGenerator("perimeter-area", perimeterArea.generateQuestion, (q) => {
   const h = Number(m[2]);
   assert(w >= 2 && w <= 9 && h >= 2 && h <= 9, "w,h in 2..9");
   assertEqual(q.answer, m[3] === "perimeter" ? 2 * (w + h) : w * h);
+});
+
+checkGenerator("ruler", ruler.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const m = q.prompt.match(/starts at ([\d.]+) cm and ends at ([\d.]+) cm/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const start = Number(m[1]);
+  const end = Number(m[2]);
+  assert(end <= 15, "fits the ruler");
+  assertEqual(q.answer, (end * 2 - start * 2) / 2, "length = end - start");
+  assert(q.answer >= 1 && q.answer <= 10, "length in 1..10");
+  assertEqual(Number.isInteger(q.answer * 2), true, "half-cm steps");
 });

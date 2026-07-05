@@ -30,7 +30,7 @@ test("registry: every ready topic's activities are all loadable", () => {
   }
 });
 test("registry: wave-two topics are coming soon", () => {
-  for (const id of ["measurement", "data-graphs", "algebra-thinking"]) {
+  for (const id of ["data-graphs", "algebra-thinking"]) {
     assertEqual(getTopic(id).status, "soon", id);
   }
 });
