@@ -76,7 +76,7 @@ export function startPractice(container, { activityKey, generateQuestion, onRoun
             .map((c, i) => `<button data-choice="${i}">${c.label}</button>`)
             .join("")}</div>`
         : `<div class="quiz-numeric">
-             <input type="number" id="qfInput" inputmode="numeric" aria-label="Your answer" />
+             <input type="number" id="qfInput" inputmode="decimal" aria-label="Your answer" />
              <button class="check-btn" id="qfCheck">Check!</button>
            </div>`;
     container.innerHTML = `

@@ -54,7 +54,8 @@ export const registry = [
     activities: [
       { id: "place-value", name: "Place-value builder", emoji: "🔢", blurb: "Hundreds, tens, and ones",
         load: () => import("./activities/decimals/place-value.js") },
-      { id: "number-line-zoom", name: "Zoom the number line", emoji: "🔍", blurb: "Find the numbers between numbers" },
+      { id: "number-line-zoom", name: "Zoom the number line", emoji: "🔍", blurb: "Find the numbers between numbers",
+        load: () => import("./activities/decimals/number-line-zoom.js") },
       { id: "money", name: "Money math", emoji: "💰", blurb: "Coins, bills, and decimal points" },
     ],
   },

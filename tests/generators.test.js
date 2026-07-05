@@ -11,6 +11,7 @@ import * as whatIsAFraction from "../js/activities/fractions/what-is-a-fraction.
 import * as equivalent from "../js/activities/fractions/equivalent.js";
 import * as comparing from "../js/activities/fractions/comparing.js";
 import * as placeValue from "../js/activities/decimals/place-value.js";
+import * as numberLineZoom from "../js/activities/decimals/number-line-zoom.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -165,4 +166,19 @@ checkGenerator("place-value", placeValue.generateQuestion, (q) => {
   assertEqual(q.answer, 100 * h + 10 * t + o);
   assert(h >= 1 && h <= 9, "hundreds in 1..9");
   assert(t <= 9 && o <= 9, "tens/ones in 0..9");
+});
+
+checkGenerator("number-line-zoom", numberLineZoom.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  let m = q.prompt.match(/halfway between (\d+) and (\d+)\?/);
+  if (m) {
+    const a = Number(m[1]);
+    assertEqual(Number(m[2]), a + 1, "adjacent whole numbers");
+    assertEqual(q.answer, (10 * a + 5) / 10);
+    return;
+  }
+  m = q.prompt.match(/one tenth more than (\d+)\.(\d)\?/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const [a, t] = m.slice(1).map(Number);
+  assertEqual(q.answer, (10 * a + t + 1) / 10);
 });
