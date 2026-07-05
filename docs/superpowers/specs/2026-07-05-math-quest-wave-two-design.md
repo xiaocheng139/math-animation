@@ -21,7 +21,7 @@ Four new color triples in `css/theme.css` plus matching `t-` classes, distinct f
 | Data and graphs | `t-cyan` | `#12a5c9` | `#e2f6fb` | `#075a70` |
 | Algebra thinking | `t-indigo` | `#4f63d2` | `#eaedfb` | `#26337f` |
 
-Registry entries change `color: "gray"` to the new names, gain taglines and activity lists, and flip `status` to `"ready"` when each topic's first activity lands (same mid-plan convention as waves one–two: a ready topic's not-yet-built activity cards route home until their task lands, all within the same plan).
+Registry entries change `color: "gray"` to the new names, gain taglines, and flip `status` to `"ready"` when each topic's first activity lands. Wave-two convention (improves on wave one): a topic's activities array lists only the activities built so far — each task appends its own entry with `load`. The registry-integrity test stays green mid-plan and kids never see a dead card; the topic's activity count simply grows as tasks land.
 
 ## Activities
 
@@ -42,8 +42,8 @@ Registry entries change `color: "gray"` to the new names, gain taglines and acti
 ### Measurement (grass) — `js/activities/measurement/`
 
 **4. Read the ruler (`ruler`, 📏)** — "How long is it really?"
-- Play: a bar (worm/pencil) stretches along a 0–15 cm ruler via a stepper in half-cm steps; readout in cm. Try this: make it exactly 7 and a half. Real life: measuring your pencil.
-- Generator: numeric. Length L = k/2, k ∈ 2..30 (so 1–15 cm in half steps; decimal-safe by construction). Prompt "How long is the bar, in centimetres?" + ruler visual. **Ground-truth caveat:** the prompt cannot contain the answer (reading the visual is the task), so the test verifies type, bounds (1 ≤ answer ≤ 15), and half-step granularity (answer×2 is an integer); the visual↔answer link is verified by construction (one variable drives both) and in browser checks.
+- Play: a bar slides and stretches along a 0–15 cm ruler via start/length steppers in half-cm steps; readout in cm; note explains the "not starting at 0" trick. Try this: slide the bar — does its length change? Real life: measuring your pencil.
+- Generator: numeric, "broken ruler" style. Start s = k₁/2 (k₁ ∈ 0..10), length L = k₂/2 (k₂ ∈ 2..20), end = s+L ≤ 15 (all decimal-safe halves). Prompt "The bar starts at {s} cm and ends at {e} cm on the ruler. How long is the bar, in centimetres?" + ruler visual with the bar drawn between the marks. Answer = L. Fully prompt-parseable: tests recompute end − start in exact half-steps. (This supersedes the earlier read-the-end design and its ground-truth caveat — subtracting the start mark is the real curriculum skill.)
 
 **5. Unit match-up (`units`, 🐘)** — "Pick the right unit"
 - Play: items appear one at a time (ant, pencil, bus, paperclip, watermelon, bathtub, juice box…) and the kid clicks the right unit bucket (cm/m for lengths, g/kg for masses, mL/L for volumes); instant feedback, running tally. Try this: what would you measure in litres at home? Real life: nobody weighs an elephant in grams.
@@ -72,7 +72,7 @@ Registry entries change `color: "gray"` to the new names, gain taglines and acti
 ## Testing
 
 - Each activity adds exactly one `checkGenerator` entry; suite grows 52 → 61.
-- Prompt-parseable generators (all except `ruler`) verify answer correctness by re-deriving it from the prompt (and from exported tables for `shapes`/`units`).
+- All generators are prompt-parseable: tests verify answer correctness by re-deriving it from the prompt (and from exported tables for `shapes`/`units`).
 - The registry-integrity test (every ready topic's activities loadable) already guards the flip-status convention.
 - Browser verification per task as in waves one–two; each plan ends with a sweep (all new activities' practice rounds, star totals — dashboard shows "of 69" when complete — console clean, tablet reflow).
 
