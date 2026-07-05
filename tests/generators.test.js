@@ -12,6 +12,7 @@ import * as equivalent from "../js/activities/fractions/equivalent.js";
 import * as comparing from "../js/activities/fractions/comparing.js";
 import * as placeValue from "../js/activities/decimals/place-value.js";
 import * as numberLineZoom from "../js/activities/decimals/number-line-zoom.js";
+import * as money from "../js/activities/decimals/money.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -181,4 +182,14 @@ checkGenerator("number-line-zoom", numberLineZoom.generateQuestion, (q) => {
   assert(m, `prompt shape: ${q.prompt}`);
   const [a, t] = m.slice(1).map(Number);
   assertEqual(q.answer, (10 * a + t + 1) / 10);
+});
+
+checkGenerator("money", money.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const m = q.prompt.match(/(\d+) × \$1, (\d+) × 10¢, (\d+) × 1¢/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const [d, t, p] = m.slice(1).map(Number);
+  assertEqual(q.answer, (100 * d + 10 * t + p) / 100);
+  assert(q.answer > 0, "never zero money");
+  assert(d <= 5 && t <= 9 && p <= 9, "bounds");
 });
