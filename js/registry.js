@@ -82,6 +82,22 @@ export const registry = [
         load: () => import("./activities/measurement/units.js") },
     ],
   },
+  {
+    id: "number-sequences", name: "Number sequences", emoji: "🪜", color: "violet",
+    status: "ready", tagline: "Start, hop, and solve far-away number patterns",
+    activities: [
+      { id: "step-hopper", name: "Find the hop", emoji: "🐾", blurb: "Spot the number added each time",
+        load: () => import("./activities/number-sequences/step-hopper.js") },
+      { id: "position-jumps", name: "Term or jump?", emoji: "1️⃣", blurb: "A position needs one fewer jumps",
+        load: () => import("./activities/number-sequences/position-jumps.js") },
+      { id: "far-terms", name: "Far-away terms", emoji: "🚀", blurb: "Find term 30 without 30 hops",
+        load: () => import("./activities/number-sequences/far-terms.js") },
+      { id: "backward-search", name: "Find the position", emoji: "🔎", blurb: "Work backwards from a number",
+        load: () => import("./activities/number-sequences/backward-search.js") },
+      { id: "sequence-detective", name: "Sequence detective", emoji: "🕵️", blurb: "Does this number land exactly?",
+        load: () => import("./activities/number-sequences/sequence-detective.js") },
+    ],
+  },
   { id: "data-graphs", name: "Data and graphs", emoji: "📊", color: "gray", status: "soon", tagline: "", activities: [] },
   { id: "algebra-thinking", name: "Algebra thinking", emoji: "🤔", color: "gray", status: "soon", tagline: "", activities: [] },
 ];

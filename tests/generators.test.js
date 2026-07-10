@@ -18,6 +18,12 @@ import * as angles from "../js/activities/geometry/angles.js";
 import * as perimeterArea from "../js/activities/geometry/perimeter-area.js";
 import * as ruler from "../js/activities/measurement/ruler.js";
 import * as units from "../js/activities/measurement/units.js";
+import * as stepHopper from "../js/activities/number-sequences/step-hopper.js";
+import * as positionJumps from "../js/activities/number-sequences/position-jumps.js";
+import * as farTerms from "../js/activities/number-sequences/far-terms.js";
+import * as backwardSearch from "../js/activities/number-sequences/backward-search.js";
+import * as sequenceDetective from "../js/activities/number-sequences/sequence-detective.js";
+import { positionOf, termAt } from "../js/activities/number-sequences/shared.js";
 
 export function checkGenerator(name, generateQuestion, checkAnswer) {
   test(`${name}: 100 questions have valid shape and correct answers`, () => {
@@ -271,4 +277,58 @@ checkGenerator("units", units.generateQuestion, (q) => {
         `wrong choice ${c.label} must be a different dimension`);
     }
   }
+});
+
+checkGenerator("step-hopper", stepHopper.generateQuestion, (q) => {
+  assertEqual(q.type, "choice");
+  const m = q.prompt.match(/(\d+), (\d+), (\d+), (\d+),/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  const values = m.slice(1).map(Number);
+  const step = values[1] - values[0];
+  assert(step >= 2 && step <= 9, "step in 2..9");
+  assertEqual(values[2] - values[1], step, "constant second hop");
+  assertEqual(values[3] - values[2], step, "constant third hop");
+  assertEqual(q.choices.find((c) => c.correct).label, `+${step}`);
+});
+
+function sequencePrompt(q) {
+  const m = q.prompt.match(/starts at (\d+) and adds (\d+) each time/);
+  assert(m, `prompt shape: ${q.prompt}`);
+  return { start: Number(m[1]), step: Number(m[2]) };
+}
+
+checkGenerator("position-jumps", positionJumps.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const { start, step } = sequencePrompt(q);
+  const m = q.prompt.match(/What is the (\d+)th number\?/);
+  assert(m, `prompt asks for position: ${q.prompt}`);
+  assertEqual(q.answer, termAt(start, step, Number(m[1])));
+});
+
+checkGenerator("far-terms", farTerms.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const { start, step } = sequencePrompt(q);
+  const m = q.prompt.match(/What is the (\d+)th number\?/);
+  assert(m, `prompt asks for position: ${q.prompt}`);
+  assert(Number(m[1]) >= 12 && Number(m[1]) <= 40, "far position in 12..40");
+  assertEqual(q.answer, termAt(start, step, Number(m[1])));
+});
+
+checkGenerator("backward-search", backwardSearch.generateQuestion, (q) => {
+  assertEqual(q.type, "numeric");
+  const { start, step } = sequencePrompt(q);
+  const m = q.prompt.match(/What position is (\d+)\?/);
+  assert(m, `prompt asks for target: ${q.prompt}`);
+  assertEqual(q.answer, positionOf(start, step, Number(m[1])));
+  assert(q.answer >= 12 && q.answer <= 40, "position in 12..40");
+});
+
+checkGenerator("sequence-detective", sequenceDetective.generateQuestion, (q) => {
+  assertEqual(q.type, "choice");
+  const { start, step } = sequencePrompt(q);
+  const m = q.prompt.match(/Is (\d+) in the sequence\?/);
+  assert(m, `prompt asks about membership: ${q.prompt}`);
+  const exact = positionOf(start, step, Number(m[1])) !== null;
+  const correct = q.choices.find((c) => c.correct).label;
+  assertEqual(correct, exact ? "Yes, it lands exactly" : "No, it lands between steps");
 });

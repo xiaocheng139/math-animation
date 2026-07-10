@@ -124,3 +124,30 @@
 
 .mascot-float { position: relative; display: inline-block; animation: bob 2.4s ease-in-out infinite; }
 @keyframes bob { 50% { translate: 0 -5px; } }
+
+.sequence-controls { display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; margin-bottom:1rem; }
+.sequence-controls label { display:flex; gap:0.45rem; align-items:center; }
+.sequence-controls button { min-width:2.3rem; padding:0.28rem 0.55rem; }
+.sequence-track { display:flex; gap:0.55rem; justify-content:center; align-items:stretch; flex-wrap:wrap; padding:1rem; background:var(--topic-soft); border-radius:16px; position:relative; min-height:112px; }
+.sequence-card { width:78px; min-height:64px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--card); border:2px solid transparent; border-radius:10px; color:var(--topic-deep); }
+.sequence-card span { font-size:0.7rem; color:var(--ink-soft); }
+.sequence-card b { font-size:1.3rem; }
+.sequence-card.active { border-color:var(--topic); background:#fff; transform:translateY(-4px); }
+.sequence-hop-label { flex-basis:100%; text-align:center; font-size:0.9rem; font-weight:bold; color:var(--topic-deep); }
+.sequence-note { text-align:center; color:var(--ink-soft); max-width:650px; margin:0.8rem auto; }
+.sequence-position-buttons { display:flex; justify-content:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.8rem; }
+.sequence-position-buttons button { padding:0.35rem 0.55rem; font-size:0.85rem; }
+.sequence-position-buttons button.active { background:var(--topic); border-color:var(--topic); color:#fff; }
+.sequence-explanation { max-width:580px; margin:0.9rem auto; padding:0.8rem 1rem; background:var(--topic-soft); color:var(--topic-deep); border-radius:12px; text-align:center; }
+.sequence-formula { display:flex; justify-content:center; align-items:center; gap:0.6rem; flex-wrap:wrap; padding:1rem; background:var(--topic-soft); color:var(--topic-deep); border-radius:16px; text-align:center; }
+.sequence-formula span { min-width:58px; }
+.sequence-formula span:not(:nth-child(even)) { background:var(--card); border-radius:10px; padding:0.35rem 0.55rem; }
+.sequence-formula b { font-size:1.3rem; }
+.sequence-steps { display:grid; gap:0.6rem; max-width:580px; margin:0 auto; }
+.sequence-steps div { background:var(--topic-soft); color:var(--topic-deep); padding:0.7rem 0.9rem; border-radius:12px; text-align:center; }
+.sequence-steps span { display:inline-flex; align-items:center; justify-content:center; width:1.5rem; height:1.5rem; margin-right:0.4rem; border-radius:50%; background:var(--topic); color:#fff; font-weight:bold; }
+.sequence-detective { max-width:500px; margin:0 auto; display:grid; gap:0.35rem; text-align:center; padding:1rem; border:3px solid var(--topic); border-radius:16px; background:var(--topic-soft); color:var(--topic-deep); }
+.sequence-detective > b { font-size:2rem; }
+.sequence-detective strong { margin-top:0.2rem; }
+.sequence-detective.between { border-style:dashed; }
+@media (max-width:640px) { .sequence-controls { gap:0.65rem; } .sequence-controls label { gap:0.25rem; } .sequence-card { width:64px; } .sequence-formula { gap:0.3rem; } }
