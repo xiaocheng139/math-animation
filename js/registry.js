@@ -1,3 +1,6 @@
+const RELEASE = "20260710.2";
+const loadActivity = (path) => () => import(`${path}?v=${RELEASE}`);
+
 export const registry = [
   {
     id: "multiplication", name: "Multiplication", emoji: "✖️", color: "purple",
@@ -5,13 +8,13 @@ export const registry = [
     activities: [
       { id: "area-model", name: "Area model", emoji: "🟪",
         blurb: "Build rectangles and watch numbers grow",
-        load: () => import("./activities/multiplication/area-model.js") },
+        load: loadActivity("./activities/multiplication/area-model.js") },
       { id: "times-tables", name: "Times tables playground", emoji: "🎯",
         blurb: "Groups, hops, and sticker packs",
-        load: () => import("./activities/multiplication/times-tables.js") },
+        load: loadActivity("./activities/multiplication/times-tables.js") },
       { id: "big-numbers", name: "Big numbers by splitting", emoji: "🧩",
         blurb: "Split big ones into easy pieces",
-        load: () => import("./activities/multiplication/big-numbers.js") },
+        load: loadActivity("./activities/multiplication/big-numbers.js") },
     ],
   },
   {
@@ -19,11 +22,11 @@ export const registry = [
     status: "ready", tagline: "Share fairly, group things, find leftovers",
     activities: [
       { id: "fair-sharing", name: "Fair sharing", emoji: "🍪", blurb: "Everyone gets the same",
-        load: () => import("./activities/division/fair-sharing.js") },
+        load: loadActivity("./activities/division/fair-sharing.js") },
       { id: "remainders", name: "Grouping and remainders", emoji: "🥚", blurb: "Pack the cartons, spot the leftovers",
-        load: () => import("./activities/division/remainders.js") },
+        load: loadActivity("./activities/division/remainders.js") },
       { id: "fact-families", name: "Fact families", emoji: "🔺", blurb: "× and ÷ are best friends",
-        load: () => import("./activities/division/fact-families.js") },
+        load: loadActivity("./activities/division/fact-families.js") },
     ],
   },
   {
@@ -31,9 +34,9 @@ export const registry = [
     status: "ready", tagline: "Rectangles, patterns, and number hops",
     activities: [
       { id: "factor-rectangles", name: "Factor rectangles", emoji: "🧁", blurb: "Every way to arrange the tiles",
-        load: () => import("./activities/factors-multiples/factor-rectangles.js") },
+        load: loadActivity("./activities/factors-multiples/factor-rectangles.js") },
       { id: "multiples-hopscotch", name: "Multiples hopscotch", emoji: "🐇", blurb: "Hop the number chart in jumps",
-        load: () => import("./activities/factors-multiples/multiples-hopscotch.js") },
+        load: loadActivity("./activities/factors-multiples/multiples-hopscotch.js") },
     ],
   },
   {
@@ -41,11 +44,11 @@ export const registry = [
     status: "ready", tagline: "Fair shares and pizza math",
     activities: [
       { id: "what-is-a-fraction", name: "What is a fraction?", emoji: "🍕", blurb: "Cut it up and name the pieces",
-        load: () => import("./activities/fractions/what-is-a-fraction.js") },
+        load: loadActivity("./activities/fractions/what-is-a-fraction.js") },
       { id: "equivalent", name: "Equivalent fractions", emoji: "🥪", blurb: "Different cuts, same amount",
-        load: () => import("./activities/fractions/equivalent.js") },
+        load: loadActivity("./activities/fractions/equivalent.js") },
       { id: "comparing", name: "Comparing fractions", emoji: "⚖️", blurb: "Which is bigger?",
-        load: () => import("./activities/fractions/comparing.js") },
+        load: loadActivity("./activities/fractions/comparing.js") },
     ],
   },
   {
@@ -53,11 +56,11 @@ export const registry = [
     status: "ready", tagline: "Blocks, number lines, and money",
     activities: [
       { id: "place-value", name: "Place-value builder", emoji: "🔢", blurb: "Hundreds, tens, and ones",
-        load: () => import("./activities/decimals/place-value.js") },
+        load: loadActivity("./activities/decimals/place-value.js") },
       { id: "number-line-zoom", name: "Zoom the number line", emoji: "🔍", blurb: "Find the numbers between numbers",
-        load: () => import("./activities/decimals/number-line-zoom.js") },
+        load: loadActivity("./activities/decimals/number-line-zoom.js") },
       { id: "money", name: "Money math", emoji: "💰", blurb: "Coins, bills, and decimal points",
-        load: () => import("./activities/decimals/money.js") },
+        load: loadActivity("./activities/decimals/money.js") },
     ],
   },
   {
@@ -65,11 +68,11 @@ export const registry = [
     status: "ready", tagline: "Shapes, corners, and clever angles",
     activities: [
       { id: "shapes", name: "Shape safari", emoji: "🔷", blurb: "Spot the shape, count the sides",
-        load: () => import("./activities/geometry/shapes.js") },
+        load: loadActivity("./activities/geometry/shapes.js") },
       { id: "angles", name: "Angle explorer", emoji: "📐", blurb: "Sharp, square, or wide?",
-        load: () => import("./activities/geometry/angles.js") },
+        load: loadActivity("./activities/geometry/angles.js") },
       { id: "perimeter-area", name: "Perimeter and area", emoji: "🏡", blurb: "Fence it or fill it",
-        load: () => import("./activities/geometry/perimeter-area.js") },
+        load: loadActivity("./activities/geometry/perimeter-area.js") },
     ],
   },
   {
@@ -77,9 +80,9 @@ export const registry = [
     status: "ready", tagline: "How long, how heavy, how much?",
     activities: [
       { id: "ruler", name: "Read the ruler", emoji: "📏", blurb: "How long is it really?",
-        load: () => import("./activities/measurement/ruler.js") },
+        load: loadActivity("./activities/measurement/ruler.js") },
       { id: "units", name: "Unit match-up", emoji: "🐘", blurb: "Pick the right unit",
-        load: () => import("./activities/measurement/units.js") },
+        load: loadActivity("./activities/measurement/units.js") },
     ],
   },
   {
@@ -87,15 +90,15 @@ export const registry = [
     status: "ready", tagline: "Start, hop, and solve far-away number patterns",
     activities: [
       { id: "step-hopper", name: "Find the hop", emoji: "🐾", blurb: "Spot the number added each time",
-        load: () => import("./activities/number-sequences/step-hopper.js") },
+        load: loadActivity("./activities/number-sequences/step-hopper.js") },
       { id: "position-jumps", name: "Term or jump?", emoji: "1️⃣", blurb: "A position needs one fewer jumps",
-        load: () => import("./activities/number-sequences/position-jumps.js") },
+        load: loadActivity("./activities/number-sequences/position-jumps.js") },
       { id: "far-terms", name: "Far-away terms", emoji: "🚀", blurb: "Find term 30 without 30 hops",
-        load: () => import("./activities/number-sequences/far-terms.js") },
+        load: loadActivity("./activities/number-sequences/far-terms.js") },
       { id: "backward-search", name: "Find the position", emoji: "🔎", blurb: "Work backwards from a number",
-        load: () => import("./activities/number-sequences/backward-search.js") },
+        load: loadActivity("./activities/number-sequences/backward-search.js") },
       { id: "sequence-detective", name: "Sequence detective", emoji: "🕵️", blurb: "Does this number land exactly?",
-        load: () => import("./activities/number-sequences/sequence-detective.js") },
+        load: loadActivity("./activities/number-sequences/sequence-detective.js") },
     ],
   },
   { id: "data-graphs", name: "Data and graphs", emoji: "📊", color: "gray", status: "soon", tagline: "", activities: [] },

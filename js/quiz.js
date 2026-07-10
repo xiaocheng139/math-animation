@@ -1,5 +1,5 @@
-import { store, starsFor } from "./store.js";
-import { confettiBurst, chime, mascotSVG } from "./ui.js";
+import { store, starsFor } from "./store.js?v=20260710.2";
+import { confettiBurst, chime, mascotSVG } from "./ui.js?v=20260710.2";
 
 export const ROUND_LENGTH = 10;
 

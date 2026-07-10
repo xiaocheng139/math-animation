@@ -1,6 +1,6 @@
-import { registry, getTopic, getActivity } from "./registry.js";
-import { store, starsFor } from "./store.js";
-import { headerHTML, wireHeader, starRowHTML } from "./ui.js";
+import { registry, getTopic, getActivity } from "./registry.js?v=20260710.2";
+import { store, starsFor } from "./store.js?v=20260710.2";
+import { headerHTML, wireHeader, starRowHTML } from "./ui.js?v=20260710.2";
 
 export function parseRoute(hash) {
   const parts = (hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -80,12 +80,12 @@ async function render() {
     const topic = getTopic(route.topicId);
     const act = getActivity(route.topicId, route.activityId);
     if (topic && act && act.load) {
-      const { renderLearn } = await import("./learn.js");
+      const { renderLearn } = await import("./learn.js?v=20260710.2");
       return setCleanup(await renderLearn(app, topic, act));
     }
   }
   if (route.page === "dashboard") {
-    const { renderDashboard } = await import("./dashboard.js");
+    const { renderDashboard } = await import("./dashboard.js?v=20260710.2");
     return renderDashboard(app);
   }
   renderHome(app);

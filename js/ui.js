@@ -1,5 +1,5 @@
-import { registry } from "./registry.js";
-import { store, starsFor } from "./store.js";
+import { registry } from "./registry.js?v=20260710.2";
+import { store, starsFor } from "./store.js?v=20260710.2";
 
 export function mascotSVG(mood = "happy") {
   const mouths = {

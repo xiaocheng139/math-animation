@@ -1,6 +1,6 @@
-import { registry } from "./registry.js";
-import { store, starsFor, accuracyFor, needsHelp } from "./store.js";
-import { headerHTML, wireHeader } from "./ui.js";
+import { registry } from "./registry.js?v=20260710.2";
+import { store, starsFor, accuracyFor, needsHelp } from "./store.js?v=20260710.2";
+import { headerHTML, wireHeader } from "./ui.js?v=20260710.2";
 
 function lastNDates(n) {
   const out = [];

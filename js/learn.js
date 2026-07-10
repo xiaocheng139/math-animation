@@ -1,6 +1,6 @@
-import { store, starsFor } from "./store.js";
-import { headerHTML, wireHeader, starRowHTML } from "./ui.js";
-import { startPractice } from "./quiz.js";
+import { store, starsFor } from "./store.js?v=20260710.2";
+import { headerHTML, wireHeader, starRowHTML } from "./ui.js?v=20260710.2";
+import { startPractice } from "./quiz.js?v=20260710.2";
 
 export async function renderLearn(app, topic, act) {
   const mod = await act.load();
